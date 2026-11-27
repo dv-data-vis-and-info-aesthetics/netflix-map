@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Where Netflix Titles Are Made (starter)</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #222;
+        }
+        #map {
+            width: 100vw;
+            height: 100vh;
+            background: #e0e0e0;
+        }
+        #caption {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            color: #666;
+        }
+        #loader {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1001;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            font-size: 0.9rem;
+        }
+        #loader.hidden {
+            display: none;
+        }
+        #controls {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            z-index: 1000;
+            background: white;
+            padding: 0.6rem;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+        }
+        #controls button {
+            display: block;
+            width: 100%;
+            padding: 0.4rem 0.7rem;
+            margin-bottom: 0.4rem;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        #controls button:last-child {
+            margin-bottom: 0;
+        }
+        #controls button.active {
+            background: #666;
+            color: white;
+            border-color: #666;
+        }
+        .leaflet-tooltip h3 {
+            margin-bottom: 0.3rem;
+            font-size: 1.1rem;
+        }
+        .leaflet-tooltip .count {
+            color: #666;
+            margin-bottom: 0.4rem;
+        }
+        .leaflet-tooltip ul {
+            padding-left: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!--
+      STARTER FILE: Netflix titles on a world map, by production country.
+      This file lives in 11_netflix-map/starter-files/.
+      Open it with Live Server, with the whole 11_netflix-map folder open in VS Code.
+      Paste your TMDB token into js/config.js first (the same token as Lab 5).
+    -->
+    <div id="loader"><span id="loader-text">Loading…</span></div>
+    <div id="controls">
+        <button id="btn-all" class="active">All</button>
+        <button id="btn-movie">Movies</button>
+        <button id="btn-tv">TV shows</button>
+    </div>
+    <div id="caption">Countries where the most-watched Netflix titles were produced · Data: Netflix, TMDB</div>
+    <div id="map"></div>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="./js/config.js"></script>
+    <script src="./js/app-starter.js"></script>
+</body>
+</html>
